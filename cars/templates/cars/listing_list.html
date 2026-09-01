@@ -1,9 +1,23 @@
 {% extends "cars/layout.html" %}
 
 {% block body %}
-    <h1>Car Listings</h1>
 
-    {% for listing in listings %}
-        <h2>{{listing.car}} - {{listing.price}}</h2>
+<h1>Car Listings</h1>
+
+{% for listing in listings %}
+
+    <h2>{{ listing.car }} - {{ listing.price }}</h2>
+
+    <p>Listing ID: {{ listing.id }}</p>
+    <p>Images count: {{ listing.carimage_set.count }}</p>
+
+    {% for image in listing.carimage_set.all %}
+        <p>Image: {{ image.image.name }}</p>
+        <p>URL: {{ image.image.url }}</p>
+
+        <img src="{{ image.image.url }}" width="300">
     {% endfor %}
+
+{% endfor %}
+
 {% endblock %}

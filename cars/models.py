@@ -59,7 +59,7 @@ class Car(models.Model):
         ('poor', 'Poor'),
     )
     
-        
+    
     model = models.ForeignKey(CarModel, on_delete=models.PROTECT)
     year = models.IntegerField()
     mileage = models.PositiveIntegerField()
@@ -86,7 +86,7 @@ class Listing(models.Model):
         ('archived', 'Archived'),
     )
     
-    car = models.ForeignKey(Car, on_delete=models.PROTECT)
+    car = models.OneToOneField(Car, on_delete=models.CASCADE)
     seller = models.ForeignKey(User, on_delete=models.SET_NULL, null=True)
     price = models.DecimalField(max_digits=15, decimal_places=2)
     country = models.CharField(max_length=100)
